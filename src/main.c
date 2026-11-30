@@ -14,7 +14,13 @@ const char* getPresetsDir() {
     return presetsDir;
 }
 
-
+const preset_t* select_preset(int index, preset_node *presets_head) {
+    // preset_t* preset = &presets_head;
+    for (int i = 1; i <= index; i++) {
+        presets_head = presets_head->next;
+    }
+    return &presets_head->preset;
+}
 
 int main(int argc, char** argv) {
     const char* PRESETS_DIR = getPresetsDir(); 
@@ -36,11 +42,7 @@ int main(int argc, char** argv) {
 
     show_opts(&opts, choices);
     
-
-    // select preset here with option
-    preset_t* preset = &presets_head->next->preset; //! bug: straight up doesnt select what the user wants.
-    // could fix with a look that goes ->next for each inded is chosen
-
+    preset_t* preset = select_preset(opts.lang, presets_head);
 
     show_preset(preset);
 

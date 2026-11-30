@@ -5,5 +5,3 @@
 
 ## Presets.h
 - make cross-platform (needs windows version)
-- change so name has not limit
-

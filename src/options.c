@@ -12,9 +12,15 @@ const char* get_name(int argc, char** argv, choices_t choices) {
 
 supported_langs_t get_language(choices_t choices) {
     int choice_count = ARRAY_SIZE(choices.choices);
+    // printf("%d >>>>>>>>>>>>\n", choice_count);
+    
+    int real_choice_count = 0;
     for (int i = 0; i < (choice_count); ++i) {
+        if (choices.choices[i] == NULL) break;
+        real_choice_count++;
         printf("%d\t%s\n", (i + 1), choices.choices[i]);
     }
+    // printf("%d >>>>>>>>>>>>\n", real_choice_count);
 
     char* line = NULL;
     size_t size = 0;
@@ -24,7 +30,7 @@ supported_langs_t get_language(choices_t choices) {
         getline(&line, &size, stdin);
         option = atoi(line);
         // add more guards
-    } while (option < 1 || option > choice_count);
+    } while (option < 1 || option > real_choice_count);
     // while option is less than 0 or more than choice count redo loop, else exit
     /// check for is aphabetical, or is symbolic
     free(line);
